@@ -353,7 +353,7 @@ var CARDS={
 };
 var TRACKS={'Statues':{name:'Black Beatles (Rae Sremmurd)',ids:['b8m9zhNAgKs','YfqVJ9PgT3E','ASUvlJqu2T4']}};
 /* Tonight's playing order, starting with 12 (about 2 leave each round) */
-var PLAN=[['The Silent Line-Up','Opener · 12'],['Statues','Round 1 · 12'],['Cheer Them On','Round 2 · 10'],['The Treasure Hunt','Round 3 · 8'],['Memory Vault','Round 4 · 6'],['Silent Headphones','Round 4 extra · 6'],['Mind Meld','Round 5 · 4–6'],['Don\u2019t Get Wet','Final · 4']];
+var PLAN=[['The Silent Line-Up','#1 Opener · 12 · no vote'],['Statues','#2 · 12'],['Cheer Them On','#3 · 10'],['The Treasure Hunt','#4 · 8'],['Memory Vault','#5 · 6'],['Silent Headphones','#6 · 6'],['Mind Meld','#7 · 4–6'],['Don\u2019t Get Wet','#8 Final · 4']];
 function planOf(t){for(var i=0;i<PLAN.length;i++){if(PLAN[i][0].replace('’',"'")===t.replace('’',"'"))return {n:i+1,label:PLAN[i][1]}}return null}
 var musicPlay=null;
 function sizeFit(m,n){var z=m.size;if(n>=z[1]&&n<=z[2])return 3;if(n>=z[0]&&n<=z[3])return 2;return 0}
@@ -650,7 +650,7 @@ function hostMain(){
       if(!g.done){var room=S.potMax>0?Math.max(0,S.potMax-S.pot):g.value;g.added=Math.min(g.value,room);S.pot+=g.added;g.done=true;log('✓ '+g.text+' (+'+money(g.added)+')')}
       else{S.pot=Math.max(0,S.pot-(g.added||0));g.added=0;g.done=false;log('✗ '+g.text+' unticked')}
       commit()},
-    endMission:function(){if(!S.mission)return;log('Mission over: '+S.mission.title+'. '+FREE_MINS+' min free time started');S.mission=null;S.phase='free';setTimer(FREE_MINS*60000,true);ui.tab='roundtable';commit()},
+    endMission:function(){if(!S.mission)return;log('Mission over: '+S.mission.title+'. '+FREE_MINS+' min free time started');S.mission=null;S.phase='free';setTimer(FREE_MINS*60000,true);ui.tab='free';commit()},
     pot:function(d){d=+d;S.pot=Math.max(0,S.pot+d);if(S.potMax>0)S.pot=Math.min(S.potMax,S.pot);log('Prize fund '+(d>0?'+':'')+money(d));commit()},
     openVote:function(){S.vote={open:true,revealed:false,votes:{}};log('Voting opened');commit()},
     lockVote:function(){if(S.vote){S.vote.open=false;log('Votes locked');commit()}},
@@ -685,6 +685,17 @@ function hostMain(){
     wipe:function(){if(!confirm('Wipe EVERYTHING including players? Everyone will need to re-enter their names.'))return;
       var seq=S.seq;S=blankState(null);S.seq=seq;ui.tab=null;commit()},
     track:function(){var t=S.mission&&TRACKS[S.mission.title];if(!t)return;if(musicPlay)musicPlay(t.ids,t.name);else alert('Open the 🎵 soundtrack player first.')},
+    skipRound:function(){
+      if(!confirm('Skip the Round Table and the night?\n\nNo vote and no murder. Phones go to Free time for round '+(S.round+1)+'.'))return;
+      S.vote=null;S.phase='free';S.round++;log('Round Table and night skipped → round '+S.round);ui.tab='mission';commit()},
+    skipVote:function(){if(!confirm('Skip the Round Table? Nobody is banished.'))return;
+      S.vote=null;S.phase='free';log('Round Table skipped');ui.tab='night';commit()},
+    skipNight:function(){if(!confirm('Skip the night? No murder, no recruit, no announcement. Phones go to Free time for round '+(S.round+1)+'.'))return;
+      S.phase='free';S.round++;log('Night skipped → round '+S.round);ui.tab='mission';commit()},
+    nextPlan:function(){
+      for(var k=0;k<PLAN.length;k++){var t=PLAN[k][0].replace('\u2019',"'");if(S.done[t])continue;
+        for(var i=0;i<MISSIONS.length;i++){if(MISSIONS[i].title===t){ui.tab='mission';ui.mfilter='plan';act.pick(String(i));return}}}
+      ui.tab='mission';ui.mfilter='all';render()},
     secretWin:function(){
       if(!S.mission||S.mission.secretDone)return;var amt=Math.max(0,Math.min(+ui.steal||0,S.pot));
       if(!confirm('Traitors completed their secret task?\n\n'+money(amt)+' moves from the prize fund into the Traitors\' stash. Every phone sees "Sabotage!".'))return;
@@ -801,11 +812,18 @@ function hostMain(){
       '</div><p class="muted small">Only the winner\'s phone is told. Tap again to take it back.</p></div>';
   }
   function liveNote(ph){return S.phase===ph?'<p class="ok">● Live on phones now</p>':''}
+  function nextPlanName(){for(var k=0;k<PLAN.length;k++){var t=PLAN[k][0].replace('\u2019',"'");if(!S.done[t])return ': '+esc(t)}return ''}
   function pFree(){
     return '<h3>Free time · Round '+S.round+'</h3>'+liveNote('free')+
       '<p class="muted">Phones show the prize fund, who\'s still in, and a hold-to-see-your-role button. Use this between missions, at breakfast, and while people plot in their pods.</p>'+
       (S.phase!=='free'?'<button class="btn gold" data-act="phase" data-id="free">Send phones to Free time ('+FREE_MINS+' min timer)</button>':'<button class="btn sm ghost" data-act="tset" data-id="'+FREE_MINS*60+'">Reset to '+FREE_MINS+' min</button>')+shieldPicker()+
-      '<div class="warnbox">Flow: <b>Mission</b> → Free time → <b>Round Table</b> (vote and banish) → <b>Night</b> (murder or recruit) → dawn reveal → repeat. End the game from <b>Endgame</b>.</div>';
+      '<div class="label" style="margin-top:14px">What\'s next?</div>'+
+      '<div class="row" style="flex-wrap:wrap">'+
+        '<button class="btn sm gold" data-act="nextPlan">🎯 Next mission'+nextPlanName()+'</button>'+
+        '<button class="btn sm" data-act="tab" data-id="roundtable">⚖️ Round Table</button>'+
+        '<button class="btn sm" data-act="tab" data-id="night">🌙 Night</button>'+
+        '<button class="btn sm ghost" data-act="skipRound">⏭ Skip vote and night</button></div>'+
+      '<p class="muted small">Skipping goes straight to the next round: no banishment, no murder. Use it after the opener or for extra rounds.</p>';
   }
   function pMission(){
     if(S.mission){
@@ -824,6 +842,7 @@ function hostMain(){
     }
     var d=ui.draft;
     return '<h3>New mission</h3><p class="muted small">Pick a preset or write your own. Nothing reaches the phones until you press Send.</p>'+
+      (nextPlanName()?'<button class="btn sm gold" data-act="nextPlan">🎯 Load next in plan'+nextPlanName()+'</button>':'')+
       missionPicker()+
       (ui.pick!=null&&MISSIONS[ui.pick]?'<div class="warnbox">Selected: <b>'+esc(MISSIONS[ui.pick].title)+'</b>. Tweak anything below, then Send.</div>':'')+
       '<div class="field"><div class="label">Mission name</div><input type="text" id="m-title" data-bind="draft.title" value="'+esc(d.title)+'" placeholder="e.g. Tower of Trust"></div>'+
@@ -863,7 +882,8 @@ function hostMain(){
   function pRound(){
     if(S.phase!=='roundtable'){
       return '<h3>The Round Table</h3><p class="muted">Calls everyone to the table. Discuss, accuse, defend. Then vote on phones (or out loud) and banish someone. Their role is revealed dramatically on every phone.</p>'+
-        '<button class="btn gold" data-act="phase" data-id="roundtable">Call the Round Table</button>';
+        '<button class="btn gold" data-act="phase" data-id="roundtable">Call the Round Table</button>'+
+        '<button class="btn ghost" data-act="skipRound">⏭ Skip this round\'s vote and night</button>';
     }
     var h='<h3>The Round Table</h3>'+liveNote('roundtable');
     var al=alive();
@@ -881,13 +901,15 @@ function hostMain(){
     var pick=ui.banishPick&&P(ui.banishPick)&&P(ui.banishPick).alive?ui.banishPick:defaultBanish();ui.banishPick=pick;
     h+='<div class="field" style="margin-top:14px"><div class="label">Banish</div><select id="banish" data-bind="banishPick"><option value="">Choose…</option>'+
       al.map(function(p){return '<option value="'+p.id+'" '+(p.id===pick?'selected':'')+'>'+esc(p.name)+'</option>'}).join('')+'</select></div>'+
-      '<button class="btn red" data-act="banish">Banish and reveal their role</button>';
+      '<button class="btn red" data-act="banish">Banish and reveal their role</button>'+
+      '<button class="btn ghost" data-act="skipVote">⏭ Skip: nobody is banished this round</button>';
     return h;
   }
   function pNight(){
     if(S.phase!=='night'){
       return '<h3>Night</h3><p class="muted">All phones go dark with "Close your eyes". Ghosts may keep their eyes open. Then wake the Traitors and let them point at their victim (or their recruit).</p>'+
-        '<button class="btn gold" data-act="phase" data-id="night">Night falls</button>';
+        '<button class="btn gold" data-act="phase" data-id="night">Night falls</button>'+
+        '<button class="btn ghost" data-act="skipNight">⏭ Skip the night: no murder</button>';
     }
     var tr=traitorsAlive(),fa=faithfulAlive();
     var opts=function(sel){return '<option value="">No one</option>'+fa.map(function(p){return '<option value="'+p.id+'" '+(sel===p.id?'selected':'')+'>'+esc(p.name)+(p.shield?' (🛡 shielded)':'')+'</option>'}).join('')};
@@ -898,7 +920,8 @@ function hostMain(){
       '<div class="field"><div class="label">Recruited tonight</div><select id="n-recruit" data-bind="recruit">'+opts(ui.recruit)+'</select></div>'+
       '<p class="muted small">If they pick a shielded player, the murder fails: everyone sees "No one", the target sees SHIELDED, and the Traitors are told. Shields expire at dawn.</p>'+
       '<p class="muted small">Everyone gets the same "Do not react… 3, 2, 1". The murdered player sees MURDERED, a recruit sees RECRUITED (plus their new allies), everyone else sees who died, or "No one".</p>'+
-      '<button class="btn gold" data-act="dawn">Dawn: reveal to phones</button>';
+      '<button class="btn gold" data-act="dawn">Dawn: reveal to phones</button>'+
+      '<button class="btn ghost" data-act="skipNight">⏭ Skip: end the night with no announcement</button>';
   }
   function pEnd(){
     var tr=traitorsAlive().length,fa=faithfulAlive().length,aw=autoWinner();
