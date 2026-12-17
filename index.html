@@ -430,7 +430,7 @@ function hostMain(){
   LS.set('traitors-last-host',ROOM);
   var tvs=[],introOn=false,introPage=0,introVoice=LS.get('traitors-intro-voice',true);
   var conns={}, allConns=[], peer=null, peerStatus='Starting…', peerLive=false;
-  var ui={tab:null,hideRoles:false,steal:5,pick:null,mfilter:'plan',draft:{title:'',desc:'',goals:[['',2]],secret:'',mins:3,shield:''},banishPick:'',murder:'',recruit:'',winner:'auto'};
+  var ui={tab:null,hideRoles:false,steal:null,pick:null,mfilter:'plan',draft:{title:'',desc:'',goals:[['',2]],secret:'',mins:3,shield:''},banishPick:'',murder:'',recruit:'',winner:'auto'};
 
   function log(m){S.log.unshift({t:Date.now(),m:m});if(S.log.length>60)S.log.length=60}
   function P(id){return S.players[id]}
@@ -643,7 +643,7 @@ function hostMain(){
     pick:function(id){
       if(id==='custom'){ui.pick='custom';ui.draft={title:'',desc:'',goals:[['',2]],secret:ui.draft.secret,mins:3,shield:''};render();return}
       var m=MISSIONS[+id];if(!m)return;ui.pick=+id;
-      ui.draft={title:m.title,desc:m.desc,mins:m.mins,shield:m.shield||'',secret:ui.draft.secret,goals:m.goals.map(function(g){return [g[0],g[1]]})};render()},
+      ui.draft={title:m.title,desc:m.desc,mins:m.mins,shield:m.shield||'',secret:ui.draft.secret,goals:m.goals.map(function(g){return [g[0],sv(g[1])]})};render()},
     mfilter:function(id){ui.mfilter=id;render()},
     goal:function(i){
       var g=S.mission&&S.mission.goals[+i];if(!g)return;
@@ -697,7 +697,7 @@ function hostMain(){
         for(var i=0;i<MISSIONS.length;i++){if(MISSIONS[i].title===t){ui.tab='mission';ui.mfilter='plan';act.pick(String(i));return}}}
       ui.tab='mission';ui.mfilter='all';render()},
     secretWin:function(){
-      if(!S.mission||S.mission.secretDone)return;var amt=Math.max(0,Math.min(+ui.steal||0,S.pot));
+      if(!S.mission||S.mission.secretDone)return;var amt=Math.max(0,Math.min(ui.steal==null||ui.steal===''?sv(5):+ui.steal||0,S.pot));
       if(!confirm('Traitors completed their secret task?\n\n'+money(amt)+' moves from the prize fund into the Traitors\' stash. Every phone sees "Sabotage!".'))return;
       S.pot-=amt;S.stash=(S.stash||0)+amt;S.mission.secretDone=true;S.event={seq:++S.seq,kind:'sabotage',amount:amt};revealSound();log('Sabotage: '+money(amt)+' stolen');commit()},
     shield:function(id){var p=P(id);if(!p||!p.alive)return;p.shield=!p.shield;
@@ -771,7 +771,8 @@ function hostMain(){
       '</div>'+
       '<div class="card"><h3>Prize fund settings</h3><div class="row"><div class="field"><div class="label">Unit</div><input type="text" id="set-cur" value="'+esc(S.cur)+'" data-change="cur" placeholder="£ or sweets"></div>'+
       '<div class="field"><div class="label">Maximum (0 = no cap)</div><input type="number" id="set-max" value="'+S.potMax+'" data-change="potMax" min="0"></div></div>'+
-      '<p class="muted small">Use "£" for money, or a word like "sweets" (shows as "12 sweets").</p></div>'+
+      '<p class="muted small">Use "£" for money, or a word like "sweets" (shows as "12 sweets").</p>'+
+      '<p class="muted small">Mission prizes scale with the maximum: they\'re written for '+esc(money(PRIZE_BASE))+', so a maximum of '+esc(money(S.potMax||PRIZE_BASE))+' makes each prize '+(S.potMax>0?Math.round(prizeScale()*100):100)+'% of normal. Whole numbers, at least 1.</p></div>'+
       '</div><div>'+
       '<div class="card"><div class="row" style="justify-content:space-between"><h3 style="flex:none">In the castle ('+n+')</h3>'+
       '<button class="btn xs ghost" style="flex:none" data-act="hideRoles">'+(ui.hideRoles?'Show picks':'Hide picks')+'</button></div>'+
@@ -812,6 +813,10 @@ function hostMain(){
       '</div><p class="muted small">Only the winner\'s phone is told. Tap again to take it back.</p></div>';
   }
   function liveNote(ph){return S.phase===ph?'<p class="ok">● Live on phones now</p>':''}
+  /* mission prizes are written for a prize fund of 50; scale them to the maximum Claudia sets */
+  var PRIZE_BASE=50;
+  function prizeScale(){return S.potMax>0?S.potMax/PRIZE_BASE:1}
+  function sv(v){v=+v||0;if(!v)return 0;return Math.max(1,Math.round(v*prizeScale()))}
   function nextPlanName(){for(var k=0;k<PLAN.length;k++){var t=PLAN[k][0].replace('\u2019',"'");if(!S.done[t])return ': '+esc(t)}return ''}
   function pFree(){
     return '<h3>Free time · Round '+S.round+'</h3>'+liveNote('free')+
@@ -833,7 +838,7 @@ function hostMain(){
         m.goals.map(function(g,i){return '<label class="hgoal '+(g.done?'done':'')+'" data-act="goal" data-id="'+i+'"><input type="checkbox" '+(g.done?'checked':'')+' tabindex="-1" style="pointer-events:none"><span style="flex:1">'+esc(g.text)+'</span><b>+'+esc(money(g.value))+'</b></label>'}).join('')+
         (m.secret?'<div class="secretbox"><div class="label" style="color:#ffb3b6">Traitors\' secret task</div>'+esc(m.secret)+
           (m.secretDone?'<p style="color:var(--red2);font-weight:600">Done: money stolen into the stash.</p>':
-          '<div class="row" style="margin-top:8px"><input type="number" id="steal" data-bind="steal" value="'+esc(ui.steal)+'" min="0" style="flex:0 0 80px"><button class="btn sm red" data-act="secretWin">They did it: steal</button></div><p class="muted small">Success moves that much from the fund to the Traitors\' stash (theirs win or lose). If they fail, do nothing.</p>')+
+          '<div class="row" style="margin-top:8px"><input type="number" id="steal" data-bind="steal" value="'+esc(ui.steal==null?sv(5):ui.steal)+'" min="0" style="flex:0 0 80px"><button class="btn sm red" data-act="secretWin">They did it: steal</button></div><p class="muted small">Success moves that much from the fund to the Traitors\' stash (theirs win or lose). If they fail, do nothing.</p>')+
           '</div>':'<p class="muted small">No secret Traitor task for this one.</p>')+
         (TRACKS[m.title]?'<button class="btn gold" data-act="track">▶ Play '+esc(TRACKS[m.title].name)+'</button>':'')+
         (CARDS[m.title]?'<details class="card" open style="margin:10px 0"><summary class="label" style="cursor:pointer">🗂 Claudia\'s cards ('+CARDS[m.title].length+')</summary><ol style="margin:6px 0 0 18px;padding:0;line-height:1.6">'+CARDS[m.title].map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ol></details>':'')+
@@ -870,7 +875,7 @@ function hostMain(){
       var dn=S.done[m.title],fit=sizeFit(m,N);
       if(f==='great'&&fit<3)return '';var pl=planOf(m.title);if(f==='plan'&&!pl)return '';
       if(f==='todo'&&dn)return '';if(f==='quick'&&m.mins>3)return '';if(f==='noprops'&&m.props)return '';
-      var max=m.goals.reduce(function(a,g){return a+g[1]},0);
+      var max=m.goals.reduce(function(a,g){return a+sv(g[1])},0);
       return '<button class="mcard'+(dn?' done':'')+(ui.pick===i?' sel':'')+'" data-act="pick" data-id="'+i+'">'+
         '<div class="mt">'+(dn?'<span class="mtag okt">✓ Done R'+dn+'</span> ':'')+esc(m.title)+'</div><div class="ms">'+esc(m.sum)+'</div>'+
         '<div class="mtags">'+(pl?'<span class="mtag" style="background:#3a2e1c;color:var(--gold2)">📋 '+esc(pl.label)+'</span>':'')+(CARDS[m.title]?'<span class="mtag">🗂 cards</span>':'')+(TRACKS[m.title]?'<span class="mtag">🎵 song</span>':'')+'<span class="mtag fit'+fit+'">👥 '+(fit===3?'Great for '+N:fit===2?'OK for '+N:'Poor fit for '+N)+' · best '+m.size[1]+'–'+m.size[2]+'</span><span class="mtag">⏱ '+m.mins+' min</span><span class="mtag">💰 '+esc(money(max))+'</span><span class="mtag">'+(m.props?'🧰 '+esc(m.props):'No props')+'</span></div>'+
