@@ -314,7 +314,7 @@ var MISSIONS=[
  ['House of Cards','Build a two-storey house of cards','Build a house of cards at least two storeys high that stands for 5 seconds.',5,'Deck of cards',[['One storey stands',4],['Two storeys stand',3],['Three storeys stand',3]],'Whoever places the top card'],
  ['Sweet Sort','Sort mixed sweets by colour with spoons','Sort a bowl of mixed sweets into colours using only spoons. No fingers.',2,'Bag of sweets, spoons, bowls',[['Half sorted',4],['All sorted',4],['No fingers used',2]],'Most sweets sorted by one person'],
  ['Jar Estimate','One group guess at the sweets in a jar','Everyone writes a guess privately, then the group agrees ONE guess for the number of sweets in the jar.',2,'Jar of counted sweets',[['Within 20%',3],['Within 10%',3],['Exact',4]],'Closest individual written guess'],
- ['Statues','Stay frozen while Claudia tries to make you laugh','Everyone freezes in a castle pose. Claudia (and the ghosts) try to make them laugh.',2,'',[['Nobody cracks for 30 seconds',5],['Nobody cracks for 60 seconds',5]],'The last person to crack'],
+ ['Statues','Mannequin Challenge: freeze when the beat drops, don\'t laugh','Claudia plays "Black Beatles" (the Mannequin Challenge song). Everyone strikes a castle pose and FREEZES when the beat drops. Claudia and the ghosts walk among the statues and try to make them laugh or move, without touching. Anyone who moves or laughs is out of the round.',2,'Speaker (song plays from Claudia\'s soundtrack player)',[['Nobody cracks for 30 seconds',5],['Nobody cracks for 60 seconds',5]],'The last statue to crack'],
  ['Newspaper Couture','Dress a model in a newspaper outfit','Dress one model in a newspaper outfit. Claudia judges the runway walk.',5,'Newspaper, tape',[['Full outfit',4],['Includes a hat',3],['Claudia gasps',3]],'The model'],
  ['Lip Reader','Read lips through noisy headphones','One player wears headphones with loud music while a partner mouths phrases. Rotate.',4,'Headphones',[['3 phrases read',3],['6 phrases read',3],['Everyone gets one',4]],'Best lip reader'],
  ['Backwards Spelling','Spell castle words backwards','Claudia gives words (castle, banish, dagger…). Each player spells one backwards.',3,'Word list',[['Half correct',4],['All but one correct',3],['All correct',3]],'Hardest word spelt correctly'],
@@ -323,21 +323,39 @@ var MISSIONS=[
  ['Blind Taste Test','Name 5 foods while blindfolded','Blindfolded tasters try 5 foods or drinks. The group must name them all.',4,'5 foods, blindfold',[['2 named',3],['4 named',3],['All 5',4]],'The taster who gets the most right'],
  ['Domino Run','Build a chain that topples all the way','Build a domino chain (dominoes, books, DVD cases) at least 2 metres long that topples in one go.',5,'Dominoes or books',[['It topples 1 metre',4],['Topples the whole way',4],['Done first try',2]],'Whoever sets the final piece'],
  ['Cheer Them On','Guess the secret action from cheers and groans only','One player (the Guesser) leaves the room. Everyone else secretly agrees an action for them to do, like "sit in Claudia\'s chair and wave" or "take off one sock". The Guesser comes back and starts trying things. Nobody may speak: the room can only CHEER when they are getting warmer and GROAN when they are going wrong. The Guesser has 90 seconds to do the exact action. Then swap Guessers. Ghosts can be Guessers or join the cheering.',6,'',[['Guesser 1 does it in 90 seconds',2],['Guesser 2 does it in 90 seconds',2],['Guesser 3 does it in 90 seconds',2],['Guesser 4 does it in 90 seconds',2],['Guesser 5 does it in 90 seconds',2]],'The fastest Guesser'],
+ ['Silent Headphones','Read a saying through noise-cancelling headphones','Play in pairs (4 to 6 players). One wears headphones with loud music playing. Their partner says a saying from Claudia\'s cards in a normal voice: no shouting, no miming, no spelling. The wearer must say the whole saying back exactly. Then swap. 3 minutes on the clock.',3,'Noise-blocking headphones (one pair per team), phone with loud music',[['3 sayings said back exactly',3],['5 sayings said back exactly',3],['Every pair gets at least one',4]],'The best lip reader (Claudia\'s call)'],
+ ['Don\'t Get Wet','Mouthful of water, eyes open, don\'t laugh','For 4 to 8 players: must be an even number (a ghost or Claudia can make up a pair). Pair up facing each other, knees nearly touching. Everyone takes a mouthful of water and closes their eyes. On "Open!", open your eyes and hold your partner\'s stare. Anyone who laughs, sprays or swallows is out. Round 1: 30 seconds, straight faces. Round 2: swap partners, 45 seconds. Round 3: 60 seconds and funny faces are allowed (no touching, no noises).',4,'Cups of water, towels',[['Round 1 (30 seconds): no one sprays',3],['Round 2 (new partners, 45 seconds): no one sprays',3],['Round 3 (60 seconds, faces allowed): no one sprays',4]],'The last person to crack in round 3'],
  ['Who Said It?','Match quotes to players','Everyone writes an anonymous fact about themselves. Claudia reads them; the group matches facts to people.',5,'Paper, pens',[['Half matched',4],['All but one',3],['All matched',3]],'Best detective (most correct guesses)']
 ].map(function(a){return {title:a[0],sum:a[1],desc:a[2],mins:a[3],props:a[4],goals:a[5],shield:a[6]}});
 /* cut after Rich's review (Traitors Mission Review sheet) */
-var CUT=['The Castle Quiz','Anagram Dungeon','Cup Stack Relay','Paper Plane Gauntlet','Name That Tune','Spoon Relay','Forbidden Words','Sweet Sort','Jar Estimate','Lip Reader','Sardines','Blind Taste Test','Domino Run','Who Said It?'];
+var CUT=['Tower of Trust','Keepy-Uppy','Bat & Count','Blind Builder','Shield Tournament','Bottle Flip','Pictionary Pods','Alphabet Chain','House of Cards','Newspaper Couture','Backwards Spelling','Hot Potato','The Castle Quiz','Anagram Dungeon','Cup Stack Relay','Paper Plane Gauntlet','Name That Tune','Spoon Relay','Forbidden Words','Sweet Sort','Jar Estimate','Lip Reader','Sardines','Blind Taste Test','Domino Run','Who Said It?'];
 MISSIONS=MISSIONS.filter(function(m){return CUT.indexOf(m.title)<0});
 var FREE_MINS=5;
 /* group size per mission: [min, sweet spot from, sweet spot to, max] */
 var SIZE={'Tower of Trust':[3,3,6,10],'The Silent Line-Up':[5,6,12,14],'Keepy-Uppy':[4,5,10,12],'Memory Vault':[3,4,10,12],'The Castle Quiz':[3,4,12,14],
- 'The Treasure Hunt':[4,6,12,14],'Mind Meld':[4,4,8,12],'Bat & Count':[4,5,10,12],'Human Knot':[6,6,10,10],'Blind Builder':[3,4,8,12],'Anagram Dungeon':[3,3,8,12],
+ 'The Treasure Hunt':[4,6,8,14],'Mind Meld':[4,4,8,12],'Bat & Count':[4,5,10,12],'Human Knot':[6,6,10,10],'Blind Builder':[3,4,8,12],'Anagram Dungeon':[3,3,8,12],
  'Shield Tournament':[4,6,12,14],'Cup Stack Relay':[3,4,8,12],'Bottle Flip':[3,4,10,12],'Paper Plane Gauntlet':[3,4,12,14],'Name That Tune':[3,4,12,14],
  'Castle Charades':[6,8,12,14],'Pictionary Pods':[6,8,12,14],'Coin in the Cup':[3,4,12,14],'Spoon Relay':[4,6,10,12],'Alphabet Chain':[3,4,8,12],
  'Forbidden Words':[4,5,12,14],'Fact or Fiction':[3,4,12,14],'House of Cards':[2,3,5,8],'Sweet Sort':[3,3,6,10],'Jar Estimate':[3,4,12,14],'Statues':[3,5,12,14],
  'Newspaper Couture':[3,4,7,10],'Lip Reader':[2,4,8,12],'Backwards Spelling':[3,3,7,12],'Hot Potato':[4,6,12,14],'Sardines':[5,7,12,14],
- 'Blind Taste Test':[3,4,8,12],'Domino Run':[2,3,6,10],'Who Said It?':[5,6,12,14],'Cheer Them On':[4,5,12,14]};
+ 'Blind Taste Test':[3,4,8,12],'Domino Run':[2,3,6,10],'Who Said It?':[5,6,12,14],'Cheer Them On':[4,5,12,14],'Silent Headphones':[4,4,6,8],'Don\'t Get Wet':[4,4,8,8]};
 MISSIONS.forEach(function(m){m.size=SIZE[m.title]||[2,3,12,14]});
+/* Claudia's cards: prompts to read out, shown only on Claudia's screen */
+var CARDS={
+ 'Silent Headphones':['You can lead a horse to water, but you can’t make it drink','Don’t count your chickens before they hatch','The early bird catches the worm','Too many cooks spoil the broth','Every cloud has a silver lining','Don’t put all your eggs in one basket','A bird in the hand is worth two in the bush','People who live in glass houses shouldn’t throw stones','When in Rome, do as the Romans do','Actions speak louder than words','Don’t judge a book by its cover','The grass is always greener on the other side','There’s no such thing as a free lunch','Rome wasn’t built in a day','Absence makes the heart grow fonder','I am one hundred percent Faithful, I swear on my life','The Traitors are sitting at this very table'],
+ 'Castle Charades':['Titanic','Jaws','The Lion King','Home Alone','Frozen','Harry Potter','Mamma Mia!','Shrek','Love Actually','Jurassic Park','Toy Story','Ghostbusters','Gladiator','The Wizard of Oz','Finding Nemo','Paddington','Top Gun','Back to the Future','Mrs Doubtfire','Dirty Dancing'],
+ 'Fact or Fiction':['A group of flamingos is called a flamboyance. (TRUE)','Goldfish have a three-second memory. (FALSE: months)','Bananas are berries, but strawberries are not. (TRUE)','The Great Wall of China is visible from the Moon with the naked eye. (FALSE)','Octopuses have three hearts. (TRUE)','Bulls charge because the colour red angers them. (FALSE: it’s the movement)','Scotland’s national animal is the unicorn. (TRUE)','Napoleon was unusually short. (FALSE: about average)','A day on Venus is longer than its year. (TRUE)','Humans only use 10% of their brains. (FALSE)','Wombat poo is cube-shaped. (TRUE)','Honey found in ancient Egyptian tombs was still edible. (TRUE)'],
+ 'Cheer Them On':['Sit in Claudia’s chair and wave','Take off one sock and wear it on your hand','Give Claudia a high five','Stand on one leg and salute','Switch the light off and on again','Put a cushion on your head','Kneel and propose to the nearest Faithful','Hug a ghost','Do a lap of the room walking backwards','Take a selfie with two other players'],
+ 'Memory Vault':['Key','Teaspoon','Coin','Sock','TV remote','Lipstick','Battery','Toothbrush','Pen','Candle','Lemon','Playing card','Hairbrush','Ring','Sunglasses','Teabag','Plaster','Clothes peg','Cork','Rubber duck'],
+ 'The Treasure Hunt':['Hiding ideas: inside a shoe','Under a sofa cushion','Behind a picture frame','In the fridge door','In a coat pocket by the door','Under the bathroom mat','Inside a mug in the cupboard'],
+ 'The Silent Line-Up':['Round 1: birthday order (Jan → Dec)','Round 2: shoe size, smallest to biggest','Round 3: how long you’ve known the host, newest to oldest'],
+ 'Mind Meld':['Example: A says "apple", B says "red" → both now try a word that links them, e.g. "cherry"','Starter words if a pair is stuck: castle, knife, cloak, moon, wine, secret']
+};
+var TRACKS={'Statues':{name:'Black Beatles (Rae Sremmurd)',ids:['b8m9zhNAgKs','YfqVJ9PgT3E','ASUvlJqu2T4']}};
+/* Tonight's playing order, starting with 12 (about 2 leave each round) */
+var PLAN=[['The Silent Line-Up','Opener · 12'],['Statues','Round 1 · 12'],['Cheer Them On','Round 2 · 10'],['The Treasure Hunt','Round 3 · 8'],['Memory Vault','Round 4 · 6'],['Silent Headphones','Round 4 extra · 6'],['Mind Meld','Round 5 · 4–6'],['Don\u2019t Get Wet','Final · 4']];
+function planOf(t){for(var i=0;i<PLAN.length;i++){if(PLAN[i][0].replace('’',"'")===t.replace('’',"'"))return {n:i+1,label:PLAN[i][1]}}return null}
+var musicPlay=null;
 function sizeFit(m,n){var z=m.size;if(n>=z[1]&&n<=z[2])return 3;if(n>=z[0]&&n<=z[3])return 2;return 0}
 /* Intro voice-over: one ElevenLabs clip per line, saved as intro-01.mp3 … intro-12.mp3 next to index.html */
 var INTRO=[
@@ -412,7 +430,7 @@ function hostMain(){
   LS.set('traitors-last-host',ROOM);
   var tvs=[],introOn=false,introPage=0,introVoice=LS.get('traitors-intro-voice',true);
   var conns={}, allConns=[], peer=null, peerStatus='Starting…', peerLive=false;
-  var ui={tab:null,hideRoles:false,steal:5,pick:null,mfilter:'all',draft:{title:'',desc:'',goals:[['',2]],secret:'',mins:3,shield:''},banishPick:'',murder:'',recruit:'',winner:'auto'};
+  var ui={tab:null,hideRoles:false,steal:5,pick:null,mfilter:'plan',draft:{title:'',desc:'',goals:[['',2]],secret:'',mins:3,shield:''},banishPick:'',murder:'',recruit:'',winner:'auto'};
 
   function log(m){S.log.unshift({t:Date.now(),m:m});if(S.log.length>60)S.log.length=60}
   function P(id){return S.players[id]}
@@ -666,6 +684,7 @@ function hostMain(){
       S=blankState(S);ui.tab=null;log('New game');commit()},
     wipe:function(){if(!confirm('Wipe EVERYTHING including players? Everyone will need to re-enter their names.'))return;
       var seq=S.seq;S=blankState(null);S.seq=seq;ui.tab=null;commit()},
+    track:function(){var t=S.mission&&TRACKS[S.mission.title];if(!t)return;if(musicPlay)musicPlay(t.ids,t.name);else alert('Open the 🎵 soundtrack player first.')},
     secretWin:function(){
       if(!S.mission||S.mission.secretDone)return;var amt=Math.max(0,Math.min(+ui.steal||0,S.pot));
       if(!confirm('Traitors completed their secret task?\n\n'+money(amt)+' moves from the prize fund into the Traitors\' stash. Every phone sees "Sabotage!".'))return;
@@ -798,6 +817,8 @@ function hostMain(){
           (m.secretDone?'<p style="color:var(--red2);font-weight:600">Done: money stolen into the stash.</p>':
           '<div class="row" style="margin-top:8px"><input type="number" id="steal" data-bind="steal" value="'+esc(ui.steal)+'" min="0" style="flex:0 0 80px"><button class="btn sm red" data-act="secretWin">They did it: steal</button></div><p class="muted small">Success moves that much from the fund to the Traitors\' stash (theirs win or lose). If they fail, do nothing.</p>')+
           '</div>':'<p class="muted small">No secret Traitor task for this one.</p>')+
+        (TRACKS[m.title]?'<button class="btn gold" data-act="track">▶ Play '+esc(TRACKS[m.title].name)+'</button>':'')+
+        (CARDS[m.title]?'<details class="card" open style="margin:10px 0"><summary class="label" style="cursor:pointer">🗂 Claudia\'s cards ('+CARDS[m.title].length+')</summary><ol style="margin:6px 0 0 18px;padding:0;line-height:1.6">'+CARDS[m.title].map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ol></details>':'')+
         (m.shield?'<div class="warnbox">🛡 <b>Shield rule:</b> '+esc(m.shield)+'</div>':'')+shieldPicker()+
         '<button class="btn" data-act="endMission">Mission over → Free time</button>';
     }
@@ -819,20 +840,21 @@ function hostMain(){
       '<button class="btn gold" data-act="sendMission">Send mission to phones</button>';
   }
   function missionPicker(){
-    var f=ui.mfilter||'all';
+    var f=ui.mfilter||'plan';
     var N=S.started?alive().length:list().length;N=Math.max(N,2);
-    var chips=[['all','All'],['todo','Not done'],['great','Great for '+N],['quick','Quick ≤3 min'],['noprops','No props']].map(function(c){return '<button class="btn xs '+(f===c[0]?'gold':'ghost')+'" data-act="mfilter" data-id="'+c[0]+'">'+c[1]+'</button>'}).join('');
+    var chips=[['plan','Tonight\'s plan'],['all','All'],['todo','Not done'],['great','Great for '+N],['quick','Quick ≤3 min'],['noprops','No props']].map(function(c){return '<button class="btn xs '+(f===c[0]?'gold':'ghost')+'" data-act="mfilter" data-id="'+c[0]+'">'+c[1]+'</button>'}).join('');
     var nDone=MISSIONS.filter(function(m){return S.done[m.title]}).length;
     var idx=MISSIONS.map(function(m,i){return i}).sort(function(a,b){var A=MISSIONS[a],B=MISSIONS[b];
+      if(f==='plan'){var pa=planOf(A.title),pb=planOf(B.title);return (pa?pa.n:99)-(pb?pb.n:99)}
       return (sizeFit(B,N)-sizeFit(A,N))||((S.done[A.title]?1:0)-(S.done[B.title]?1:0))||((A.props?1:0)-(B.props?1:0))||(a-b)});
     var cards=idx.map(function(i){var m=MISSIONS[i];
       var dn=S.done[m.title],fit=sizeFit(m,N);
-      if(f==='great'&&fit<3)return '';
+      if(f==='great'&&fit<3)return '';var pl=planOf(m.title);if(f==='plan'&&!pl)return '';
       if(f==='todo'&&dn)return '';if(f==='quick'&&m.mins>3)return '';if(f==='noprops'&&m.props)return '';
       var max=m.goals.reduce(function(a,g){return a+g[1]},0);
       return '<button class="mcard'+(dn?' done':'')+(ui.pick===i?' sel':'')+'" data-act="pick" data-id="'+i+'">'+
         '<div class="mt">'+(dn?'<span class="mtag okt">✓ Done R'+dn+'</span> ':'')+esc(m.title)+'</div><div class="ms">'+esc(m.sum)+'</div>'+
-        '<div class="mtags"><span class="mtag fit'+fit+'">👥 '+(fit===3?'Great for '+N:fit===2?'OK for '+N:'Poor fit for '+N)+' · best '+m.size[1]+'–'+m.size[2]+'</span><span class="mtag">⏱ '+m.mins+' min</span><span class="mtag">💰 '+esc(money(max))+'</span><span class="mtag">'+(m.props?'🧰 '+esc(m.props):'No props')+'</span></div>'+
+        '<div class="mtags">'+(pl?'<span class="mtag" style="background:#3a2e1c;color:var(--gold2)">📋 '+esc(pl.label)+'</span>':'')+(CARDS[m.title]?'<span class="mtag">🗂 cards</span>':'')+(TRACKS[m.title]?'<span class="mtag">🎵 song</span>':'')+'<span class="mtag fit'+fit+'">👥 '+(fit===3?'Great for '+N:fit===2?'OK for '+N:'Poor fit for '+N)+' · best '+m.size[1]+'–'+m.size[2]+'</span><span class="mtag">⏱ '+m.mins+' min</span><span class="mtag">💰 '+esc(money(max))+'</span><span class="mtag">'+(m.props?'🧰 '+esc(m.props):'No props')+'</span></div>'+
         (m.shield?'<div class="msh">🛡 '+esc(m.shield)+'</div>':'')+'</button>';
     }).join('');
     return '<div class="row tpre" style="margin:6px 0">'+chips+'<span class="muted small" style="flex:1;text-align:right">'+nDone+'/'+MISSIONS.length+' played</span></div>'+
@@ -924,7 +946,7 @@ function hostMain(){
     dock.innerHTML='<div class="mbar"><button class="btn xs ghost" data-m="tog">🎵 ▴</button><span class="mnow" id="mnow">Soundtrack</span>'+
       '<button class="btn xs ghost" data-m="prev">⏮</button><button class="btn xs gold" data-m="play" id="mplay">▶</button><button class="btn xs ghost" data-m="next">⏭</button></div>'+
       '<div class="mbody"><div id="ytp"></div><div class="mtracks" id="mtracks"></div>'+
-      '<div class="small muted">Volume</div><input type="range" id="mvol" min="0" max="100" value="'+LS.get('traitors-yt-vol',70)+'">'+
+      '<button class="btn xs ghost" id="mback" data-m="back" hidden style="margin-bottom:6px">↩ Back to the soundtrack</button><div class="small muted">Volume</div><input type="range" id="mvol" min="0" max="100" value="'+LS.get('traitors-yt-vol',70)+'">'+
       '<label class="small" style="display:flex;gap:6px;align-items:center;margin:6px 0"><input type="checkbox" id="mduck" '+(LS.get('traitors-yt-duck',true)?'checked':'')+'> Quieten music during reveals</label>'+
       '<div class="row"><input type="text" id="mlist" placeholder="Paste a YouTube playlist link"><button class="btn xs" data-m="load" style="flex:none">Load</button></div></div>';
     document.body.appendChild(dock);
@@ -935,25 +957,35 @@ function hostMain(){
       $('mtracks').innerHTML=ids.map(function(_,i){var t=known&&TRACKS[i];var len=t?t[1]:(durs[i]||'');
         return '<button class="mtrack'+(i===cur?' on':'')+'" data-m="t" data-i="'+i+'"><span class="mn">'+(i+1)+'</span><span class="mtt">'+esc(t?t[0]:'Track '+(i+1))+
           (t?'<small>'+esc(t[2])+'</small>':'')+'</span><span class="mlen">'+esc(len)+'</span></button>'}).join('')}
-    function nowPlaying(){if(!ready)return;try{var d=player.getVideoData();cur=player.getPlaylistIndex();var du=player.getDuration();if(du>0&&cur>=0)durs[cur]=mmss(du*1000).replace(/^0/,'');$('mnow').textContent=d&&d.title?d.title:'Soundtrack';
+    function nowPlaying(){if(!ready)return;try{var d=player.getVideoData();cur=single?-1:player.getPlaylistIndex();var du=player.getDuration();if(du>0&&cur>=0)durs[cur]=mmss(du*1000).replace(/^0/,'');$('mnow').textContent=(single?'▶ ':'')+(d&&d.title?d.title:'Soundtrack');
       var st=player.getPlayerState();$('mplay').textContent=st===1?'⏸':'▶';tracks()}catch(e){}}
     function build(){
       if(player){try{player.destroy()}catch(e){}}ready=false;$('ytp').innerHTML='<div id="ytpi"></div>';
       player=new YT.Player('ytpi',{width:'100%',height:'190',playerVars:{listType:'playlist',list:list,playsinline:1,rel:0,modestbranding:1},
         events:{onReady:function(){ready=true;player.setVolume(vol());nowPlaying();setTimeout(nowPlaying,1500)},onStateChange:function(){nowPlaying()},
-          onError:function(){$('mnow').textContent='Could not play that track. Skipping…';try{player.nextVideo()}catch(e){}}}});
+          onError:function(){if(nextSingle())return;$('mnow').textContent='Could not play that track. Skipping…';try{player.nextVideo()}catch(e){}}}});
     }
     dock.addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;var m=b.dataset.m;
       if(m==='tog'){dock.classList.toggle('min');b.textContent=dock.classList.contains('min')?'🎵 ▴':'🎵 ▾';return}
       if(!ready){$('mnow').textContent='Loading player…';return}
       if(m==='play'){player.getPlayerState()===1?player.pauseVideo():player.playVideo()}
       else if(m==='next')player.nextVideo();else if(m==='prev')player.previousVideo();
-      else if(m==='t')player.playVideoAt(+b.dataset.i);
+      else if(m==='t'){single=null;player.playVideoAt(+b.dataset.i)}
+      else if(m==='back'){single=null;b.hidden=true;player.loadPlaylist({list:list,listType:'playlist'})}
       else if(m==='load'){var v=$('mlist').value,mm=v.match(/list=([A-Za-z0-9_-]+)/)||v.match(/^([A-Za-z0-9_-]{12,})$/);
         if(!mm){alert('Paste a YouTube playlist link (it contains list=…)');return}list=mm[1];LS.set('traitors-yt-list',list);build()}
     });
     $('mvol').addEventListener('input',function(){LS.set('traitors-yt-vol',vol());if(ready&&!ducked)player.setVolume(vol())});
     $('mduck').addEventListener('change',function(){LS.set('traitors-yt-duck',this.checked)});
+    var single=null;
+    musicPlay=function(ids,name){
+      if(!ready){alert('The soundtrack player is still loading. Try again in a moment.');return}
+      single={ids:ids.slice(),i:0,name:name};dock.classList.remove('min');
+      $('mnow').textContent='▶ '+name;player.setVolume(vol());player.loadVideoById(ids[0]);
+      var b=$('mback');if(b)b.hidden=false;
+    };
+    function nextSingle(){if(!single)return false;single.i++;if(single.i<single.ids.length){player.loadVideoById(single.ids[single.i]);return true}
+      $('mnow').textContent='That song is blocked from playing here: play it on a phone instead';single=null;return true}
     musicLevel=function(f){try{if(!ready)return;ducked=f<1;player.setVolume(Math.round(vol()*f))}catch(e){}};
     duckMusic=function(){try{if(!ready||!$('mduck').checked||player.getPlayerState()!==1)return;ducked=true;player.setVolume(Math.round(vol()*0.2));
       setTimeout(function(){ducked=false;try{player.setVolume(vol())}catch(e){}},9000)}catch(e){}};
